@@ -175,7 +175,7 @@ src/
 │   ├── constants.ts             # 25 Skills, Work Experience timeline & Gen-Z captions
 │   └── projects.tsx             # Project cards data, screenshots & FloatingDock stack
 └── hooks/
-    └── use-perf-profile.tsx     # 🧠 Adaptive Performance & Reduced-Motion profile
+    └── use-media-query.ts      # 📱 Responsive media query hook
 ```
 
 ---
