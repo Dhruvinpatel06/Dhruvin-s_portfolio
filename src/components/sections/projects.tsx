@@ -123,23 +123,23 @@ const ProjectCard = ({ project }: { project: Project }) => {
           </div>
         </ResponsiveDialogTrigger>
 
-        <ResponsiveDialogContent className="md:max-w-4xl md:h-[85vh] md:!flex md:flex-col md:overflow-hidden md:p-0 md:gap-0">
+        <ResponsiveDialogContent className="md:max-w-4xl md:h-[85vh] md:!flex md:flex-col md:overflow-hidden md:p-0 md:gap-0 overflow-hidden">
           <VisuallyHidden>
             <DialogTitle>{project.title}</DialogTitle>
             <DialogDescription>Details about {project.title}</DialogDescription>
           </VisuallyHidden>
           {/* Sticky header */}
-          <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-8 py-5">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-4 min-w-0">
-                <h4 className="font-display text-xl md:text-2xl font-bold text-foreground tracking-tight truncate">
+          <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-4 md:px-8 py-4 md:py-5">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
+              <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-4 min-w-0">
+                <h4 className="font-display text-lg md:text-2xl font-bold text-foreground tracking-tight">
                   {project.title}
                 </h4>
-                <span className="shrink-0 text-[11px] uppercase tracking-widest text-muted-foreground border border-border rounded-full px-3 py-0.5">
+                <span className="self-start shrink-0 text-[10px] md:text-[11px] uppercase tracking-widest text-muted-foreground border border-border rounded-full px-3 py-0.5">
                   {project.category}
                 </span>
               </div>
-              <div className="shrink-0 flex items-center gap-4">
+              <div className="shrink-0 flex items-center gap-3 md:gap-4">
                 {project.github && project.github !== "#" && (
                   <Link
                     href={project.github}
@@ -165,7 +165,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
           {/* Scrollable content */}
           <ScrollArea className="flex-1" type="always" data-lenis-prevent>
-            <div className="px-8 py-8">
+            <div className="px-4 md:px-8 py-6 md:py-8 overflow-hidden">
               {/* Tech stack */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
@@ -199,6 +199,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
+                className="overflow-hidden break-words [&_p]:break-words [&_.font-mono]:text-lg [&_.font-mono]:md:text-2xl"
               >
                 {project.content}
               </motion.div>

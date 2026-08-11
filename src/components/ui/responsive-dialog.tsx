@@ -23,6 +23,7 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { X } from "lucide-react";
 
 interface ResponsiveDialogProps {
   children: React.ReactNode;
@@ -88,7 +89,11 @@ function ResponsiveDialogContent({
 
   return (
     <DrawerContent className={className}>
-      <ScrollArea className="max-h-[85vh] px-4 pb-4 overflow-y-auto!" data-lenis-prevent>{children}</ScrollArea>
+      <DrawerClose className="absolute right-4 top-4 z-50 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+        <X className="h-5 w-5" />
+        <span className="sr-only">Close</span>
+      </DrawerClose>
+      <div className="max-h-[85vh] overflow-y-auto overscroll-contain px-4 pb-4 break-words" data-lenis-prevent>{children}</div>
     </DrawerContent>
   );
 }

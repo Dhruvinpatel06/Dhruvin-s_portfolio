@@ -122,8 +122,8 @@ const FloatingDockDesktop = ({
         }}
         onMouseLeave={() => mouseX.set(Infinity)}
         className={cn(
-          "flex gap-2 md:gap-4",
-          "mx-auto h-16 items-end  rounded-2xl bg-white/30 dark:bg-black/50  px-4 pb-3",
+          "flex flex-wrap gap-2 md:gap-4",
+          "mx-auto h-auto md:h-16 items-end  rounded-2xl bg-white/30 dark:bg-black/50  px-4 pb-3",
           className
         )}
       >
