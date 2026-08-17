@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 /**
  * A true crossfade slideshow — both outgoing and incoming slides are rendered
@@ -87,13 +88,20 @@ const SlideshowPreview = ({
           style={{
             position: "absolute",
             inset: 0,
-            backgroundImage: `url("${images[current]}")`,
-            backgroundSize: "cover",
-            backgroundPosition: "top center",
-            backgroundRepeat: "no-repeat",
             willChange: "opacity, transform",
           }}
-        />
+        >
+          <Image
+            src={images[current]}
+            alt={alt}
+            fill
+            sizes="(max-width: 768px) 100vw, 400px"
+            style={{
+              objectFit: "cover",
+              objectPosition: "top center",
+            }}
+          />
+        </motion.div>
       </AnimatePresence>
 
       {/* Subtle vignette overlay */}
@@ -144,3 +152,4 @@ const SlideshowPreview = ({
 };
 
 export default SlideshowPreview;
+

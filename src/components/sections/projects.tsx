@@ -1,16 +1,16 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
   ResponsiveDialogTrigger,
-  ResponsiveDialogHeader,
 } from "../ui/responsive-dialog";
 import { DialogTitle, DialogDescription } from "../ui/dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { FloatingDock } from "../ui/floating-dock";
 import { ScrollArea } from "../ui/scroll-area";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 
@@ -35,19 +35,18 @@ const ProjectsSection = () => {
 };
 
 const ProjectCard = ({ project }: { project: Project }) => {
+  const [dialogOpen, setDialogOpen] = useState(false);
+
   return (
     <div className="flex items-center justify-center">
-      <ResponsiveDialog>
+      <ResponsiveDialog onOpenChange={setDialogOpen}>
         <ResponsiveDialogTrigger className="bg-transparent flex justify-center w-full">
           <div
             className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
             style={{ aspectRatio: "3/2" }}
           >
-            {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
-                the wallpaper is an optional /assets/backgrounds/<id>.jpg.
-                Projects with `videoSrc` show a looping video preview.
-                Projects with `slideshowImages` use a crossfade slideshow instead. */}
-            {project.videoSrc ? (
+            {/* Grid thumbnail: static poster for video projects, slideshow, or scrolling preview */}
+            {project.posterSrc ? (
               <div
                 className="pointer-events-none absolute inset-0"
                 role="img"
@@ -64,8 +63,9 @@ const ProjectCard = ({ project }: { project: Project }) => {
                     backgroundPosition: "center",
                   }}
                 />
-                {/* floating video panel — matches ScrollingPreview frame */}
+                {/* floating poster panel — matches ScrollingPreview frame */}
                 <div
+                  className="sp-shot"
                   style={{
                     position: "absolute",
                     left: 22,
@@ -80,19 +80,12 @@ const ProjectCard = ({ project }: { project: Project }) => {
                     borderRight: "1px solid rgba(255,255,255,0.18)",
                   }}
                 >
-                  <video
-                    src={project.videoSrc}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "contain",
-                    }}
+                  <Image
+                    src={project.posterSrc}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    style={{ objectFit: "cover" }}
                   />
                 </div>
               </div>
@@ -166,6 +159,28 @@ const ProjectCard = ({ project }: { project: Project }) => {
           {/* Scrollable content */}
           <ScrollArea className="flex-1" type="always" data-lenis-prevent>
             <div className="px-4 md:px-8 py-6 md:py-8 overflow-hidden">
+              {/* Video preview — only loads when the modal is open */}
+              {project.videoSrc && dialogOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4 }}
+                  className="mb-8 rounded-xl overflow-hidden ring-1 ring-border"
+                >
+                  <video
+                    src={project.videoSrc}
+                    poster={project.posterSrc}
+                    preload="none"
+                    controls
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="w-full h-auto"
+                  />
+                </motion.div>
+              )}
+
               {/* Tech stack */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
@@ -213,3 +228,4 @@ const ProjectCard = ({ project }: { project: Project }) => {
 };
 
 export default ProjectsSection;
+

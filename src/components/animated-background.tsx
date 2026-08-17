@@ -7,6 +7,7 @@ const Spline = React.lazy(() => import("@splinetool/react-spline"));
 import { Skill, SkillNames, SKILLS } from "@/data/constants";
 import { sleep } from "@/lib/utils";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { usePerfTier } from "@/hooks/use-perf-tier";
 import { usePreloader } from "./preloader";
 import { useTheme } from "next-themes";
 import { Section, getKeyboardState } from "./animated-background-config";
@@ -494,7 +495,13 @@ const KeyboardScene = ({ maxDpr }: { maxDpr: number }) => {
 
 const AnimatedBackground = () => {
   const isMobile = useMediaQuery("(max-width: 767px)");
+  const { disable3D } = usePerfTier();
   const maxDpr = isMobile ? 1.5 : 2;
+
+  // Low-end devices: skip the 3D scene entirely — the page content is fully
+  // visible without it, and the GPU/battery savings are significant.
+  if (disable3D) return null;
+
   return <KeyboardScene maxDpr={maxDpr} />;
 };
 

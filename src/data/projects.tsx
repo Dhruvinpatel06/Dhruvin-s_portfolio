@@ -2,7 +2,7 @@ import AceTernityLogo from "@/components/logos/aceternity";
 import SlideShow from "@/components/slide-show";
 import { Button } from "@/components/ui/button";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
-import { ArrowUpRight, ExternalLink, Link2, MoveUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ReactNode } from "react";
@@ -246,8 +246,10 @@ export type Project = {
   screenshots: string[];
   /** Optional: when provided, the card shows a crossfade slideshow instead of a single scrolling image */
   slideshowImages?: string[];
-  /** Optional: when provided, the card shows a looping muted video preview instead of images */
+  /** Optional: when provided, the video plays inside the project modal (not on the grid) */
   videoSrc?: string;
+  /** Optional: static poster shown in the grid thumbnail for video projects */
+  posterSrc?: string;
   skills: { frontend: Skill[]; backend: Skill[] };
   content: React.ReactNode | any;
   github?: string;
@@ -261,6 +263,7 @@ const projects: Project[] = [
     src: "/assets/projects-screenshots/freecity/landing.png",
     screenshots: ["landing.png", "downtown.png", "park.png", "harbor.png", "railway.png", "beach.png", "panorama.png", "commercial.png"],
     videoSrc: "/assets/projects-screenshots/freecity/preview.mp4",
+    posterSrc: "/assets/projects-screenshots/freecity/poster.webp",
     skills: {
       frontend: [
         PROJECT_SKILLS.js,
@@ -453,6 +456,7 @@ const projects: Project[] = [
     title: "Dhruvin's Portfolio",
     src: "/assets/projects-screenshots/portfolio/landing.png",
     videoSrc: "/assets/projects-screenshots/portfolio/demo.mp4",
+    posterSrc: "/assets/projects-screenshots/portfolio/poster.webp",
     screenshots: ["landing.png", "projects.png", "skills.png"],
     skills: {
       frontend: [

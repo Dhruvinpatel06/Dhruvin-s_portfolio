@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 // Pan speed (CSS px/sec). Duration is derived from this so every card scrolls
 // at the same visual speed — longer pages just take proportionally longer.
@@ -131,38 +132,58 @@ const ScrollingPreview = ({
           borderRight: "1px solid rgba(255,255,255,0.18)",
         }}
       >
-        <motion.div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage: `url("${src}")`,
-            // Tall pages fill width and pan; normal images cover the frame.
-            backgroundSize: scrolls ? "100% auto" : "cover",
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: scrolls ? "50% 0%" : "center",
-          }}
-          animate={
-            animate
-              ? {
-                backgroundPosition: [
-                  "50% 0%",
-                  "50% 100%",
-                  "50% 100%",
-                  "50% 0%",
-                  "50% 0%",
-                ],
-              }
-              : undefined
-          }
-          transition={
-            animate
-              ? { duration: total, ease: "easeInOut", repeat: Infinity, times }
-              : undefined
-          }
-        />
+        {scrolls ? (
+          <motion.div
+            style={{
+              position: "absolute",
+              inset: 0,
+            }}
+            animate={
+              animate
+                ? {
+                  objectPosition: [
+                    "50% 0%",
+                    "50% 100%",
+                    "50% 100%",
+                    "50% 0%",
+                    "50% 0%",
+                  ],
+                }
+                : undefined
+            }
+            transition={
+              animate
+                ? { duration: total, ease: "easeInOut", repeat: Infinity, times }
+                : undefined
+            }
+          >
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              sizes="(max-width: 768px) calc(100vw - 44px), 356px"
+              style={{
+                objectFit: "cover",
+                objectPosition: "50% 0%",
+              }}
+            />
+          </motion.div>
+        ) : (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="(max-width: 768px) calc(100vw - 44px), 356px"
+            style={{
+              objectFit: "cover",
+              objectPosition: "center",
+            }}
+          />
+        )}
       </div>
     </div>
   );
 };
 
 export default ScrollingPreview;
+
