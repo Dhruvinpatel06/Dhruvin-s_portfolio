@@ -25,7 +25,7 @@ const config = {
   ],
   author: "Dhruvin Patel",
   email: "pateldhruvin2506@gmail.com",
-  site: "https://dhruvinpatel.dev",
+  site: "https://dhruvinsportfolio.vercel.app",
 
   // for github stars button
   githubUsername: "Dhruvinpatel06",
