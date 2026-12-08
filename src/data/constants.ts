@@ -309,6 +309,21 @@ export const EXPERIENCE: Experience[] = [
       SkillNames.GIT,
     ],
   },
+  {
+    id: 4,
+    startDate: "October 2026",
+    endDate: "Present",
+    title: "Web Developer & Social Media Manager",
+    company: "R.A.M. Internationals",
+    description: [
+      "Developing, managing, and maintaining the company's official website.",
+      "Managing social media platforms, including Instagram, Facebook, Threads, and YouTube.",
+      "Creating engaging reels, promotional posters, and branded digital content.",
+      "Handling the company's technical operations and digital solutions.",
+      "Strengthening the company's online presence through digital branding and content management.",
+    ],
+    skills: [],
+  },
 ];
 
 export const themeDisclaimers = {
